@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Vehicle Monitor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">COMPUTER VISION · CCTV</p>
+      <h1>AI Vehicle Monitor</h1>
+      <p class="subtitle">Deteksi, klasifikasi, dan penghitungan kendaraan otomatis</p>
+    </div>
+    <div class="status-pill"><span id="statusDot" class="dot"></span><span id="statusText">Memeriksa koneksi...</span></div>
+  </header>
+
+  <main>
+    <section class="cards">
+      <article class="stat-card"><span>Total kendaraan tersimpan</span><strong id="grandTotal">0</strong><small>Seluruh data di database</small></article>
+      <article class="stat-card"><span>Mobil</span><strong id="cars">0</strong><small>Terhitung saat melewati garis</small></article>
+      <article class="stat-card"><span>Sepeda motor</span><strong id="motorcycles">0</strong><small>Terhitung saat melewati garis</small></article>
+      <article class="stat-card"><span>Bus + truk</span><strong id="heavy">0</strong><small>Kendaraan berat</small></article>
+    </section>
+
+    <section class="main-grid">
+      <article class="panel video-panel">
+        <div class="panel-heading">
+          <div><h2>Pemantauan CCTV</h2><p>Deteksi AI dengan kotak dan ID tracking</p></div>
+          <span class="live-label">LIVE / STREAM</span>
+        </div>
+        <div class="video-wrap">
+          <img id="videoFeed" src="/video_feed" alt="Stream CCTV dengan deteksi kendaraan">
+          <div id="videoPlaceholder" class="video-placeholder">Menunggu frame CCTV…</div>
+        </div>
+        <div class="video-footer"><span id="message">Menunggu koneksi kamera...</span><span>FPS: <b id="fps">0</b></span></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading"><div><h2>Ringkasan sesi</h2><p>Penghitungan sejak program dijalankan</p></div></div>
+        <div class="breakdown">
+          <div><span class="legend car"></span><span>Mobil</span><b id="sessionCars">0</b></div>
+          <div><span class="legend motorcycle"></span><span>Motor</span><b id="sessionMotorcycles">0</b></div>
+          <div><span class="legend bus"></span><span>Bus</span><b id="sessionBus">0</b></div>
+          <div><span class="legend truck"></span><span>Truk</span><b id="sessionTruck">0</b></div>
+        </div>
+        <div class="note"><b>Catatan</b><p>Garis kuning pada video adalah garis penghitung. Posisi garis dapat diubah lewat variabel COUNT_LINE_RATIO.</p></div>
+      </article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="panel-heading"><div><h2>Penghitungan terbaru</h2><p>10 kendaraan terakhir yang melintasi garis</p></div><span class="refresh-label">Pembaruan otomatis</span></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Jenis kendaraan</th><th>Arah pada gambar</th><th>Waktu</th></tr></thead>
+          <tbody id="recentRows"><tr><td colspan="3">Belum ada kendaraan yang dihitung.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Prototype akademik · Pastikan Anda memiliki izin untuk mengakses stream CCTV.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
